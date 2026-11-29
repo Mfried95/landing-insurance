@@ -10,7 +10,7 @@ type Card = {
   features: string[];
   details: string[];
   quoteLabel: string;
-  // TODO: once service pages exist, add e.g. href: "/auto-insurance-ontario"
+  href: string;
 };
 
 const cards: Card[] = [
@@ -29,6 +29,7 @@ const cards: Card[] = [
       "Flexible deductible choices",
     ],
     quoteLabel: "Get an auto insurance quote",
+    href: "/auto-insurance-ontario",
   },
   {
     title: "Home Insurance",
@@ -45,6 +46,7 @@ const cards: Card[] = [
       "Coverage for valuable belongings",
     ],
     quoteLabel: "Get a home insurance quote",
+    href: "/home-insurance-ontario",
   },
   {
     title: "Commercial Insurance",
@@ -61,6 +63,7 @@ const cards: Card[] = [
       "Business interruption protection",
     ],
     quoteLabel: "Get a commercial insurance quote",
+    href: "/commercial-insurance-ontario",
   },
 ];
 
@@ -173,6 +176,13 @@ export default function CoverageCards() {
                   <span aria-hidden="true" className="ml-2">
                     →
                   </span>
+                </Link>
+
+                <Link
+                  href={card.href}
+                  className="mt-4 block text-sm font-semibold text-[#0c1512] underline underline-offset-4"
+                >
+                  Learn more about {card.title.toLowerCase()}
                 </Link>
               </div>
             </article>

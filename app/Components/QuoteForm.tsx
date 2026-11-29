@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 declare global {
   interface Window {
@@ -21,7 +22,13 @@ const fieldClass =
 
 type Status = null | "loading" | "success" | "error";
 
-export default function QuoteForm() {
+export default function QuoteForm({
+  source = "/",
+  defaultCoverage = "Auto Insurance",
+}: {
+  source?: string;
+  defaultCoverage?: string;
+}) {
   const [status, setStatus] = useState<Status>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -125,6 +132,8 @@ export default function QuoteForm() {
             </label>
           </div>
 
+          <input type="hidden" name="source" value={source} />
+
           <p className="text-sm text-[#0c1512]/70 md:col-span-2">
             Fields marked <span aria-hidden="true">*</span>
             <span className="sr-only">with an asterisk</span> are required.
@@ -181,11 +190,13 @@ export default function QuoteForm() {
             </span>
             <select
               name="coverage"
-              defaultValue="Auto Insurance"
+              defaultValue={defaultCoverage}
               className={fieldClass}
             >
               <option value="Auto Insurance">Auto Insurance</option>
+              <option value="High-Risk Auto Insurance">High-Risk Auto Insurance</option>
               <option value="Home Insurance">Home Insurance</option>
+              <option value="Tenant Insurance">Tenant Insurance</option>
               <option value="Commercial Insurance">Commercial Insurance</option>
               <option value="Multiple Coverage">Multiple Coverage</option>
             </select>
@@ -204,11 +215,10 @@ export default function QuoteForm() {
             />
           </label>
 
-          {/* TODO: once you have a privacy policy page, add a consent line here, e.g.
           <p className="text-xs text-[#0c1512]/70 md:col-span-2">
-            By submitting, you agree to be contacted about your quote.
-            <Link href="/privacy-policy">Privacy policy</Link>
-          </p> */}
+            By submitting, you agree to be contacted about your quote. See our{" "}
+            <Link href="/privacy-policy" className="underline">privacy policy</Link>. Please don’t include your SIN or payment details.
+          </p>
 
           <button
             type="submit"

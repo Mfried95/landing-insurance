@@ -1,17 +1,14 @@
 import Link from "next/link";
 import BookNow from "./BookNow";
 
-// TODO: once you have service pages, add an href to each and render them as <Link>s.
-// Internal links to /auto-insurance-ontario, /home-insurance-ontario, etc. help SEO.
 const services = [
-  "Auto Insurance Ontario",
-  "High Risk Auto Insurance",
-  "Home Insurance Ontario",
-  "Business Insurance",
-  "New Driver Insurance",
-  "Commercial Insurance",
-  "Tenant Insurance",
-  "Personal Insurance",
+  { label: "Auto Insurance Ontario", href: "/auto-insurance-ontario" },
+  { label: "High Risk Auto Insurance", href: "/high-risk-auto-insurance" },
+  { label: "Home Insurance Ontario", href: "/home-insurance-ontario" },
+  { label: "Business Insurance", href: "/commercial-insurance-ontario" },
+  { label: "New Driver Insurance", href: "/auto-insurance-ontario" },
+  { label: "Tenant Insurance", href: "/tenant-insurance-ontario" },
+  { label: "Personal Insurance", href: "/#coverage" },
 ];
 
 const stats = [
@@ -110,11 +107,13 @@ export default function Hero() {
               className="flex flex-wrap justify-center gap-3"
             >
               {services.map((service) => (
-                <li
-                  key={service}
-                  className="rounded-full bg-white/70 px-5 py-2 text-sm font-medium text-[#0c1512] shadow-sm"
-                >
-                  {service}
+                <li key={service.label}>
+                  <Link
+                    href={service.href}
+                    className="inline-block rounded-full bg-white/70 px-5 py-2.5 text-sm font-medium text-[#0c1512] shadow-sm transition hover:bg-[#f7ce40]"
+                  >
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>

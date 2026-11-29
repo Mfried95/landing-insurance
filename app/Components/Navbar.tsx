@@ -5,10 +5,11 @@ import Link from "next/link";
 import { Sling as Hamburger } from "hamburger-react";
 
 const links = [
-  { label: "Home", href: "/#home" },
+  { label: "Home", href: "/" },
   { label: "Coverage", href: "/#coverage" },
-  { label: "Partners", href: "/#partners" },
-  { label: "Get a Quote", href: "/#quote" },
+  { label: "Areas", href: "/#areas" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export default function Navbar() {
